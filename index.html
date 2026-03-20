@@ -1,0 +1,234 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BEATLE ZONE</title>
+
+<style>
+body {
+    margin: 0;
+    color: #e5e5e5;
+    font-family: "Courier New", monospace;
+
+    background-image: url('./stars.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* VHS EFFECT */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.03) 0px,
+        rgba(255,255,255,0.03) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+}
+
+/* TITLE */
+h1 {
+    text-align: center;
+    font-size: 3rem;
+    letter-spacing: 8px;
+}
+
+/* LAYOUT */
+.container {
+    display: flex;
+    height: 90vh;
+}
+
+/* CD */
+.player {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.cd {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background-image: url('./cd.jpg');
+    background-size: cover;
+    animation: spin 4s linear infinite;
+    animation-play-state: paused;
+}
+
+.cd.playing {
+    animation-play-state: running;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* CONTROLS */
+.controls {
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 10px;
+    margin: 5px;
+    background: black;
+    color: white;
+    border: 1px solid white;
+    cursor: pointer;
+}
+
+/* PLAYLIST */
+.playlist {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.song {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.song:hover {
+    background: rgba(255,255,255,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<h1>BEATLE ZONE</h1>
+
+<div class="container">
+
+<div class="player">
+    <div class="cd" id="cd"></div>
+
+    <div class="controls">
+        <button class="btn" onclick="togglePlay()">Play/Pause</button>
+        <button class="btn" onclick="stopSong()">Stop</button>
+    </div>
+</div>
+
+<div class="playlist">
+
+<!-- REVERSED ORIGINAL PLAYLIST -->
+
+<div class="song" onclick="playSong('s1')">Just Like Heaven</div>
+<audio id="s1" src="songs/Just Lke Haven.mp3"></audio>
+
+<div class="song" onclick="playSong('s2')">I Won</div>
+<audio id="s2" src="songs/I Won.mp3"></audio>
+
+<div class="song" onclick="playSong('s3')">I Will</div>
+<audio id="s3" src="songs/I Will.mp3"></audio>
+
+<div class="song" onclick="playSong('s4')">Song About Me</div>
+<audio id="s4" src="songs/Song About Me.mp3"></audio>
+
+<div class="song" onclick="playSong('s5')">Grinding Halt</div
+<audio id="s5" src="songs/Grinding Halt"></audio>
+
+<div class="song" onclick="playSong('s6')">Camel by Camel</div>
+<audio id="s6" src="songs/Camel by Camel.mp3"></audio>
+
+<div class="song" onclick="playSong('s7')">Hey Jude</div>
+<audio id="s7" src="songs/Hey Jude.mp3"></audio>
+
+<div class="song" onclick="playSong('s8')">Friday I'm In Love</div>
+<audio id="s8" src="songs/Friday I'm In Love.mp3"></audio>
+
+<div class="song" onclick="playSong('s9')">Break</div>
+<audio id="s9" src="songs/Break.mp3"></audio>
+
+<div class="song" onclick="playSong('s10')">Treehouse</div>
+<audio id="s10" src="songs/Treehouse.mp3"></audio>
+
+<div class="song" onclick="playSong('s11')">Beautiful Boy</div>
+<audio id="s11" src="songs/Beautiful Boy (Darling Boy).mp3"></audio>
+
+<div class="song" onclick="playSong('s12')">Space Oddity</div>
+<audio id="s12" src="songs/Space Oddity.mp3"></audio>
+
+<div class="song" onclick="playSong('s13')">Kiss Kiss Bang Bang</div>
+<audio id="s13" src="songs/Kiss Kiss Bang Bang.mp3"></audio>
+
+<div class="song" onclick="playSong('s14')">Stairway to Heaven</div>
+<audio id="s14" src="songs/Stairway to Heaven - Remastered.mp3"></audio>
+
+<div class="song" onclick="playSong('s15')">Uncle Remus</div>
+<audio id="s15" src="songs/Uncle Remus.mp3"></audio>
+
+<div class="song" onclick="playSong('s16')">Aap Jaisa Koi</div>
+<audio id="s16" src="songs/Aap Jaisa Koi.mp3"></audio>
+
+<div class="song" onclick="playSong('s17')">Girl So Confusing</div>
+<audio id="s17" src="songs/Girl So Confusing.mp3"></audio>
+
+</div>
+
+</div>
+
+<script>
+let currentAudio = null;
+
+function playSong(id) {
+    const cd = document.getElementById('cd');
+
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+    }
+
+    const audio = document.getElementById(id);
+    audio.play();
+    currentAudio = audio;
+
+    cd.classList.add('playing');
+
+    audio.onended = () => {
+        cd.classList.remove('playing');
+    };
+}
+
+function togglePlay() {
+    if (!currentAudio) return;
+
+    const cd = document.getElementById('cd');
+
+    if (currentAudio.paused) {
+        currentAudio.play();
+        cd.classList.add('playing');
+    } else {
+        currentAudio.pause();
+        cd.classList.remove('playing');
+    }
+}
+
+function stopSong() {
+    if (!currentAudio) return;
+
+    const cd = document.getElementById('cd');
+
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    cd.classList.remove('playing');
+}
+</script>
+
+</body>
+</html>
+```
+
