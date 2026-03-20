@@ -10,7 +10,6 @@ body {
     margin: 0;
     color: #e5e5e5;
     font-family: "Courier New", monospace;
-
     background-image: url('./stars.jpg');
     background-size: cover;
     background-position: center;
@@ -88,6 +87,10 @@ h1 {
     cursor: pointer;
 }
 
+.btn:hover {
+    background: rgba(255,255,255,0.1);
+}
+
 /* PLAYLIST */
 .playlist {
     flex: 1;
@@ -103,6 +106,16 @@ h1 {
 
 .song:hover {
     background: rgba(255,255,255,0.1);
+}
+
+/* SPOTIFY BAR */
+#spotifySection {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    background: rgba(0,0,0,0.7);
+    padding: 10px;
 }
 </style>
 </head>
@@ -124,10 +137,8 @@ h1 {
 
 <div class="playlist">
 
-<!-- REVERSED ORIGINAL PLAYLIST -->
-
 <div class="song" onclick="playSong('s1')">Just Like Heaven</div>
-<audio id="s1" src="songs/Just Lke Haven.mp3"></audio>
+<audio id="s1" src="songs/Just Like Heaven.mp3"></audio>
 
 <div class="song" onclick="playSong('s2')">I Won</div>
 <audio id="s2" src="songs/I Won.mp3"></audio>
@@ -138,8 +149,8 @@ h1 {
 <div class="song" onclick="playSong('s4')">Song About Me</div>
 <audio id="s4" src="songs/Song About Me.mp3"></audio>
 
-<div class="song" onclick="playSong('s5')">Grinding Halt</div
-<audio id="s5" src="songs/Grinding Halt"></audio>
+<div class="song" onclick="playSong('s5')">Grinding Halt</div>
+<audio id="s5" src="songs/Grinding Halt.mp3"></audio>
 
 <div class="song" onclick="playSong('s6')">Camel by Camel</div>
 <audio id="s6" src="songs/Camel by Camel.mp3"></audio>
@@ -179,6 +190,20 @@ h1 {
 
 </div>
 
+</div>
+
+<!-- SPOTIFY BUTTON + HIDDEN PLAYER -->
+<div id="spotifySection">
+    <button class="btn" onclick="toggleSpotify()">Open Spotify Playlist</button>
+
+    <div id="spotifyPlayer" style="display:none; margin-top:10px;">
+        <iframe style="border-radius:12px"
+        src="https://open.spotify.com/embed/playlist/6yHW7ewkMHnjTRG1TeLEkI"
+        width="80%" height="200"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+    </div>
 </div>
 
 <script>
@@ -226,9 +251,16 @@ function stopSong() {
     currentAudio.currentTime = 0;
     cd.classList.remove('playing');
 }
+
+/* SPOTIFY TOGGLE */
+function toggleSpotify() {
+    const player = document.getElementById("spotifyPlayer");
+    player.style.display = (player.style.display === "none") ? "block" : "none";
+}
 </script>
 
 </body>
 </html>
 ```
+
 
